@@ -105,3 +105,11 @@ unit testsとwidget testsは随時実装してください。
 ## Phase 4: image management
 - 画像のローカル保存と管理
 - 画像一覧画面、詳細画面、アップロード画面の実装
+
+
+# Command
+## build_runner
+コード生成コマンドは以下を使用してください。
+```
+dart run build_runner build --delete-conflicting-outputs
+```
