@@ -10,3 +10,5 @@ Future<QueryExecutor> openPlatformConnection() async {
   final file = File(p.join(docs.path, 'drift_test.sqlite'));
   return NativeDatabase(file);
 }
+
+QueryExecutor memoryExecutor() => NativeDatabase.memory();

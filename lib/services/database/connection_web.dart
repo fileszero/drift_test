@@ -18,3 +18,6 @@ Future<QueryExecutor> openPlatformConnection() async {
   }
   return result.resolvedExecutor;
 }
+
+QueryExecutor memoryExecutor() =>
+    throw UnsupportedError('memoryExecutor is not supported on web');
