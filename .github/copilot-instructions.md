@@ -97,7 +97,11 @@ unit testsとwidget testsは随時実装してください。
 プロジェクトは以下のフェーズに分けて進めてください。
 ## Phase 1: Project Setup
 ライブラリのインストールと設定
-## Phase 2: local implementation
+## Phase 2: UI Setup
+- 画面遷移の設定
+- 各画面の基本的なUIの実装
+## Phase 3: local database implementation
 - Driftを使用したローカルデータベースの設定
+## Phase 4: image management
 - 画像のローカル保存と管理
 - 画像一覧画面、詳細画面、アップロード画面の実装
