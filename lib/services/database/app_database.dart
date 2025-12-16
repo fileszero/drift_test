@@ -5,11 +5,14 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
-import 'package:drift/web.dart';
-import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
+import 'package:drift_test/services/database/connection.dart';
+import 'package:logger/logger.dart';
+import 'package:path_provider/path_provider.dart'; //for web //https://zenn.dev/kou7273/articles/drift-flutter-on-web
+import 'package:path/path.dart' as path;
 
 part 'app_database.g.dart'; // generated file (build_runner で生成されます)
+
+final _log = Logger();
 
 // Images table - 画像メタデータと（Web 用の）BLOB を保持します。
 // Stores image metadata and (for web) the image bytes (BLOB).
@@ -31,7 +34,16 @@ class Images extends Table {
 @DriftDatabase(tables: [Images])
 class AppDatabase extends _$AppDatabase {
   // コンストラクタ / Constructor
-  AppDatabase() : super(_openConnection());
+  AppDatabase._(super.e);
+
+  factory AppDatabase() {
+    return AppDatabase._(_openConnection());
+  }
+  // テスト用に QueryExecutor を直接受け取るコンストラクタを追加します。
+  // Adds a constructor that accepts a QueryExecutor so tests can use an in-memory DB.
+  factory AppDatabase.memory() {
+    return AppDatabase._(NativeDatabase.memory());
+  }
 
   @override
   int get schemaVersion => 1;
@@ -53,15 +65,6 @@ class AppDatabase extends _$AppDatabase {
 // Platform-aware connection opener
 LazyDatabase _openConnection() {
   return LazyDatabase(() async {
-    if (kIsWeb) {
-      // For web we use an in-browser database stored using IndexedDB via drift's WebDatabase
-      // Web では IndexedDB を使った WebDatabase を利用する
-      return WebDatabase('drift_test_db');
-    } else {
-      // For mobile/desktop we store a sqlite file in application documents directory
-      final docs = await getApplicationDocumentsDirectory();
-      final file = File(p.join(docs.path, 'drift_test.sqlite'));
-      return NativeDatabase(file);
-    }
+    return await openPlatformConnection();
   });
 }
