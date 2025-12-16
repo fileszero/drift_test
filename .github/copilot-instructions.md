@@ -5,12 +5,42 @@ chatでは日本語で回答してください。
 # code generation guidelines
 コード生成時には、Flutterのベストプラクティスに従い、パフォーマンスと可読性を重視してください。
 
-# projectt instructions
+プロジェクト内のファイルを参照する際には、以下のように、相対パスではなくパッケージインポートを使用してください。
+```
+import 'package:your_package/your_file.dart';
+```
+
+## folder structure
+プロジェクトのフォルダ構成は以下のようにしてください。
+```
+lib/
+  controllers/     # ビジネスロジック
+  env/             # 環境変数
+  extensions/      # 拡張メソッド
+  models/          # データモデル
+  providers/       # Riverpodのプロバイダー
+  repositories/    # データリポジトリ
+  routes/          # ルーティング設定
+  services/        # サービス層
+  screens/         # 画面ウィジェット
+  widgets/         # 再利用可能なウィジェット
+  services/        # データベースやストレージのサービス
+  utils/           # ユーティリティ関数
+  widgets/         # 再利用可能なウィジェット
+  main.dart        # エントリーポイント
+test/
+  unit/            # ユニットテスト
+    <subfolders for different modules>/
+  widget/          # ウィジェットテスト
+    <subfolders for different screens>/
+```
+
+# project instructions
 このリポジトリはFlutter+Driftを使用したweb及びモバイルアプリケーションでのローカルデータベースのサンプルプロジェクトです。
 Flutterを使用して画像のアップロード、表示、管理を行う機能を実装してください。
 
 ## project name
-プロジェクト名は「Flutter Local Data Sample」としてください。
+プロジェクトのパッケージ名は「drift_test」とし、表示名は「Flutter Local Data Sample」としてください。
 
 ## data management
 データ管理は、すべてローカルで完結するようにしてください。
