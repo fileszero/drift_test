@@ -18,12 +18,14 @@ Future<QueryExecutor> openPlatformConnection() async {
     sqlite3Uri: Uri.parse('sqlite3.wasm'),
     driftWorkerUri: Uri.parse('drift_worker.js'),
   );
+  _log.i('Wasm chosenImplementation: ${result.chosenImplementation}');
   if (result.missingFeatures.isNotEmpty) {
     _log.w(
       'Using ${result.chosenImplementation} due to missing browser '
       'features: ${result.missingFeatures}',
     );
   }
+
   return result.resolvedExecutor;
 }
 
