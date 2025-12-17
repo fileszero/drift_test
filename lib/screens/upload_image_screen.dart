@@ -4,6 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
 import 'package:drift_test/providers/database_provider.dart';
+import 'package:logger/logger.dart';
+
+final _log = Logger(); // Logger インスタンスの作成
 
 // Upload screen with image picker and upload logic
 // 画像選択とアップロードの UI / ロジック
@@ -53,6 +56,7 @@ class UploadImageScreenState extends ConsumerState<UploadImageScreen> {
         ).showSnackBar(const SnackBar(content: Text('Upload successful')));
       }
     } catch (e) {
+      _log.e('Upload failed', error: e);
       if (mounted) {
         ScaffoldMessenger.of(
           context,
